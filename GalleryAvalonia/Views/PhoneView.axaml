@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:GalleryAvalonia.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GalleryAvalonia.PhoneView">
+	         xmlns:local="using:GalleryAvalonia">
+	<ScrollViewer Padding="10">
+		<Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="20">
+
+			<TextBlock Text="Gallery - Phone View"
+                       Grid.Row="0"
+                       FontSize="20"
+                       HorizontalAlignment="Center"
+                       FontWeight="Bold"/>
+
+			<ItemsControl Grid.Row="1"
+                          Items="{Binding Paintings}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<local:PaintingDisplay/>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+
+			<TextBlock Grid.Row="2"
+                       Text="{Binding PaintingNumber}"
+                       FontSize="14"
+                       HorizontalAlignment="Center"/>
+
+			<Grid Grid.Row="3"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="10"
+                  HorizontalAlignment="Center">
+
+				<Button Content="Prev"
+                        Grid.Column="0"
+                        Command="{Binding PreviousCommand}"
+                        IsEnabled="{Binding NotFirst}"
+                        Width="100"/>
+
+				<Button Content="Next"
+                        Grid.Column="1"
+                        Command="{Binding NextCommand}"
+                        IsEnabled="{Binding NotLast}"
+                        Width="100"/>
+
+			</Grid>
+
+		</Grid>
+	</ScrollViewer>
+</UserControl>
